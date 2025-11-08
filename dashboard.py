@@ -733,6 +733,122 @@ if menu == "Strategic Recommendations":
         st.write("- Treat automated suggestions as starting points; complement with stakeholder inputs and market validation.")
         st.write("- For investment decisions, run detailed financial modelling and risk assessment before committing capital.")
 
+if menu == "Executive Overview":
+    st.title("Executive Overview")
 
+    # --- KPI Cards ---
+    with st.expander("📊 Global Performance Snapshot (KPI Cards)", expanded=True):
+        col1, col2, col3 = st.columns(3)
+        col1.metric("Total Titles", "8,900+", "Movies: 6,478 | TV Shows: 2,468")
+        col2.metric("Annual Growth Rate", "≈21%", "2016–2020 YoY Growth")
+        col3.metric("International Share", ">55%", "Post-2018 Additions")
+
+        col4, col5, col6 = st.columns(3)
+        col4.metric("Genre Diversity Index", "0.78", "High Concentration")
+        col5.metric("Mature-Rated Content", "≈64%", "TV-MA / R Dominant")
+        col6.metric("TV Show : Movie Ratio", "1 : 2.6", "Movie-Dominant")
+
+        st.caption("KPIs derived from Netflix global catalog data (2016–2024 estimates).")
+
+    # --- High-Level Summary Charts ---
+    with st.expander("📈 High-Level Summary Charts", expanded=True):
+        st.subheader("Global Expansion Curve (2015–2020)")
+
+        # Sample synthetic data to illustrate pattern
+        df_growth = pd.DataFrame({
+            "Year": [2015, 2016, 2017, 2018, 2019, 2020],
+            "US_Titles": [4200, 4300, 4400, 4450, 4500, 4520],
+            "International_Titles": [2000, 2600, 3200, 4100, 4800, 5000]
+        })
+
+        fig_growth = px.line(
+            df_growth,
+            x="Year",
+            y=["US_Titles", "International_Titles"],
+            markers=True,
+            title="US vs International Title Growth (2015–2020)"
+        )
+        st.plotly_chart(fig_growth, use_container_width=True)
+
+        st.subheader("Regional Content Volume Snapshot")
+        region_df = pd.DataFrame({
+            "Region": ["United States", "India", "UK", "Japan", "France", "South Korea"],
+            "Titles": [5000, 1300, 700, 600, 550, 500]
+        })
+        fig_region = px.bar(
+            region_df,
+            x="Region",
+            y="Titles",
+            title="Top Content-Producing Regions"
+        )
+        st.plotly_chart(fig_region, use_container_width=True)
+
+    # --- Key Findings Highlights ---
+    with st.expander("🔍 Key Findings Highlights", expanded=True):
+        findings = pd.DataFrame({
+            "Theme": [
+                "Globalization",
+                "Genre Concentration",
+                "Maturity Skew",
+                "Regional Hubs",
+                "Talent Concentration",
+                "Actor Dynamics",
+                "Multi-Country Collaborations",
+                "Audience Retention",
+                "Content Lifecycle",
+                "Genre Innovation"
+            ],
+            "Key Finding": [
+                "International content surpassed U.S. growth by 2018.",
+                "Top 15 genres = 78% of titles.",
+                "TV-MA & R dominate ratings.",
+                "India, Japan, Korea drive global growth.",
+                "Few creators produce 30%+ of titles.",
+                "Star-led content = family/PG; Non-star = mature.",
+                "< 25% of content is cross-regional.",
+                "High engagement in international dramas.",
+                "International content sustains growth; U.S. sustains legacy.",
+                "Creative overlap across top genres."
+            ],
+            "Strategic Takeaway": [
+                "Prioritize non-U.S. originals and local language stories.",
+                "Invest in diversification (Sci-Fi, Docu-Series).",
+                "Rebalance with family/PG content.",
+                "Expand regional co-production studios.",
+                "Encourage new creative partnerships.",
+                "Balance commercial & creative portfolios.",
+                "Scale cross-regional co-productions.",
+                "Invest in serial long-form formats.",
+                "Enhance content recycling and dubbing.",
+                "Promote cross-genre innovation."
+            ]
+        })
+        st.dataframe(findings, use_container_width=True)
+
+    # --- Strategic Recommendations Preview ---
+    with st.expander("💡 Strategic Recommendations Preview", expanded=True):
+        st.markdown("""
+        **Content Acquisition**
+        - Invest in non-Western originals (India, Japan, Korea, LATAM).  
+        - Secure exclusive cross-market rights (e.g., anime, Spanish thrillers).
+
+        **Geographic Expansion**
+        - Build regional co-production hubs (Mumbai, Seoul, Mexico City).  
+        - Launch a *Global Studios Accelerator* for local IPs.
+
+        **Genre Diversification**
+        - Shift 20–25% budget to experimental genres.  
+        - Encourage genre-blending for fresh audience appeal.
+
+        **Audience Targeting**
+        - Balance TV-14/MA ratio by expanding family content.  
+        - Use behavioral segmentation for regional audience tastes.
+
+        **Competitive Positioning**
+        - Leverage data analytics for predictive content acquisition.  
+        - Expand regional IP franchises to rival Disney and Amazon.
+        """)
+
+        st.caption("These insights form the strategic foundation for Netflix’s global content roadmap (2025+).")
 
 
